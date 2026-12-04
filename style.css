@@ -1,0 +1,142 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+:root {
+    --bg: #ced6ea;
+    --card-bg: #04060a;
+    --text: #ced7ea;
+    --input-bg: #12151a;
+    --elastic: cubic-bezier(0.75, -0.5, 0.27, 1.55)
+}
+
+body {
+    background: var(--bg);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'segoe Ui', sans-serif;
+}
+
+.card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: var(--card-bg);
+    min-width: 450px;
+    min-height: 550px;
+    padding: 20px;
+    border-radius: 30px;
+    box-shadow: 0 30px 60px rgba(0,0,0,.4 );
+    gap: 8px;
+    overflow: hidden;
+}
+
+header {
+    position: absolute;
+    text-align: center;
+    transition: all 0.7s var(--elastic);
+    z-index: 5;
+}
+
+.card p {
+    margin-bottom: 8px;
+    color: var(--text);
+    opacity: 0.4;
+}
+
+.card h1 {
+    font-size: 32px;
+    color: white;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 90%;
+    opacity: 0;
+    transform: translateY(150px);
+    transition: all 0.7s var(--elastic);
+}
+
+.card:hover header {
+    transform: translateY(-140px);
+}
+
+.card:hover form {
+    opacity: 1;
+    transform: translateY(40px);
+}
+
+.input-box {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.input-box label {
+    color: var(--text);
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.input-box input {
+    padding: 15px;
+    background: var(--input-bg);
+    border: 1px solid #222;
+    border-radius: 12px;
+    color: white;
+    outline: none;
+    transition: 0.3s;
+}
+
+.input-box input:focus {
+    border: 1px solid var(--text);
+    box-shadow: 0 0 15px rgba(22, 87, 228, 0.1);
+}
+
+.actions {
+    display: flex;
+    flex-direction: column;
+}
+
+.actions button {
+    padding: 15px;
+    border-radius: 20px;
+    color: var(--card-bg);
+    font-weight: 800;
+    margin-bottom: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.actions button:hover {
+    background: var(--text);
+    transform: scale(1.02);
+}
+
+.actions a {
+    text-decoration: none;
+    text-align: center;
+    font-size: 12px;
+    color: var(--text);
+    opacity: .2;
+}
+
+.glow {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    background: var(--text);
+    filter: blur(100px);
+    opacity: 0.9;
+    pointer-events: none;
+}
